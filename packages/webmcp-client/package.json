@@ -1,0 +1,22 @@
+{
+  "name": "@appmcp/client",
+  "version": "0.1.0",
+  "description": "Bridge document.modelContext tools to an AppMCP gateway over WebSocket",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "AppMCP contributors",
+  "keywords": ["appmcp", "webmcp", "mcp", "browser", "websocket"],
+  "publishConfig": { "access": "public" },
+  "files": ["dist", "NOTICE"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsdown src/index.ts --platform browser --dts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@w3c/webmcp-polyfill": "0.2.2"
+  }
+}

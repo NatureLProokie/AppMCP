@@ -1,0 +1,31 @@
+{
+  "name": "appmcp",
+  "private": true,
+  "description": "Bridge browser WebMCP tools to any MCP client over Streamable HTTP or stdio",
+  "license": "Apache-2.0",
+  "author": "AppMCP contributors",
+  "type": "module",
+  "workspaces": ["packages/webmcp-client", "packages/mcp-adapter", "examples/vue-demo"],
+  "engines": { "node": "^22.18.0 || >=24.11.0" },
+  "scripts": {
+    "build:packages": "npm run build -w @appmcp/client -w @appmcp/adapter",
+    "build": "npm run build:packages && npm run build -w @appmcp/vue-demo",
+    "typecheck": "tsc --noEmit && vue-tsc --noEmit -p examples/vue-demo/tsconfig.json",
+    "dev": "npm run build:packages && node scripts/dev.mjs",
+    "demo": "npm run dev -w @appmcp/vue-demo",
+    "start": "node packages/mcp-adapter/dist/cli.mjs",
+    "test": "npm run build:packages && node --test tests/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "edge-acceptance": "node scripts/edge-acceptance.mjs",
+    "release:check": "node scripts/check-release.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/node": "^24.19.5",
+    "@types/ws": "^8.18.2",
+    "tsdown": "^0.23.11",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.5",
+    "ws": "^8.23.4"
+  }
+}

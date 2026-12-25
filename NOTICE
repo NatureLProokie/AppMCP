@@ -1,0 +1,22 @@
+AppMCP
+Copyright 2026 AppMCP contributors
+
+This repository is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+AppMCP is an independent project maintained by the AppMCP contributors.
+It is not affiliated with or endorsed by the World Wide Web Consortium (W3C)
+or Google. The WebMCP specification and the @w3c/webmcp-polyfill package are
+separate works maintained by their respective communities.
+
+Runtime dependencies are distributed as separate packages under their own
+licenses:
+
+- @w3c/webmcp-polyfill (Apache-2.0)
+- @modelcontextprotocol/node (Apache-2.0)
+- @modelcontextprotocol/server (Apache-2.0)
+- ws (MIT)
+
+The Vue example additionally bundles third-party frontend dependencies. Its
+production build generates examples/vue-demo/dist/THIRD_PARTY_LICENSES.md with
+the corresponding notices.

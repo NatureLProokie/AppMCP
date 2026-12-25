@@ -1,0 +1,25 @@
+{
+  "name": "@appmcp/adapter",
+  "version": "0.1.0",
+  "description": "Serve live WebMCP tools over MCP Streamable HTTP or stdio",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "AppMCP contributors",
+  "keywords": ["appmcp", "webmcp", "mcp", "mcp-server", "adapter"],
+  "files": ["dist", "NOTICE"],
+  "engines": { "node": "^22.18.0 || >=24.11.0" },
+  "publishConfig": { "access": "public" },
+  "exports": {
+    ".": { "types": "./dist/index.d.mts", "import": "./dist/index.mjs" }
+  },
+  "bin": { "appmcp": "dist/cli.mjs" },
+  "scripts": {
+    "build": "tsdown src/index.ts src/cli.ts --platform node --dts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.3",
+    "@modelcontextprotocol/server": "2.6.0",
+    "ws": "^8.23.4"
+  }
+}
