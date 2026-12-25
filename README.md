@@ -2,7 +2,7 @@
 
 [中文](README.md) | [English](README.en.md)
 
-![AppMCP Frontend MCP Bridge 介绍图](images/AppMCP_zh.png)
+![AppMCP Frontend MCP Bridge 介绍图](images/AppMCP_Product_Overview_ZH.svg)
 
 ### 让 MCP Agent 直接调用正在运行的前端 JavaScript 工具
 

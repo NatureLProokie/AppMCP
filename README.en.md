@@ -2,7 +2,7 @@
 
 [English](README.en.md) | [中文](README.md)
 
-![AppMCP Frontend MCP Bridge overview](images/AppMCP_en.png)
+![AppMCP Frontend MCP Bridge overview](images/AppMCP_Product_Overview_EN.svg)
 
 ### Let MCP Agents directly call JavaScript tools running in your frontend
 
