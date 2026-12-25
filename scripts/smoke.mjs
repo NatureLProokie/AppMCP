@@ -4,7 +4,7 @@ import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/cli
 const port = process.env.APPMCP_PORT ?? '8789'
 const endpoint = new URL(process.env.APPMCP_URL ?? 'http://127.0.0.1:' + port + '/mcp')
 const token = process.env.APPMCP_TOKEN
-const client = new Client({ name: 'appmcp-smoke', version: '0.1.0' }, {
+const client = new Client({ name: 'appmcp-smoke', version: '0.1.1' }, {
   versionNegotiation: { mode: 'auto' },
 })
 const transport = new StreamableHTTPClientTransport(endpoint, {

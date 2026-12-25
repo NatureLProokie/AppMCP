@@ -4,7 +4,7 @@ import type { Gateway } from './gateway'
 
 export function createToolServer(gateway: Gateway) {
   const server = new Server(
-    { name: 'appmcp', version: '0.1.0' },
+    { name: 'appmcp', version: '0.1.1' },
     { capabilities: { tools: { listChanged: true } } },
   )
   server.setRequestHandler('tools/list', () => ({ tools: gateway.list() }))

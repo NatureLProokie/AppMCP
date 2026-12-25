@@ -89,8 +89,8 @@ npm pack --workspace @appmcp/adapter
 然后在业务项目目录安装生成的 tarball：
 
 ```sh
-npm install /绝对路径/AppMCP/appmcp-client-0.1.0.tgz \
-            /绝对路径/AppMCP/appmcp-adapter-0.1.0.tgz
+npm install /绝对路径/AppMCP/appmcp-client-0.1.1.tgz \
+            /绝对路径/AppMCP/appmcp-adapter-0.1.1.tgz
 ```
 
 发布后可以直接安装：

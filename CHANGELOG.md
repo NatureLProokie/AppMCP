@@ -2,7 +2,15 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/)。
 
-## [Unreleased]
+## [0.1.1] - 2026-12-25
+
+### 新增
+
+- 新增英文 `README.en.md`，并在中英文 README 中加入可缩放的 SVG 产品介绍图与语言切换链接。
+
+### 变更
+
+- 开发依赖升级到 TypeScript `~7.1.2`，工作区包由 TypeScript 7 原生 `tsc` 与 `tsdown` 检查和生成声明。
 
 ### Fixed
 
