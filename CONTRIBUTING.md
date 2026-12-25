@@ -18,6 +18,8 @@ npm run build
 
 `npm test` 会先构建两个包，再运行 `tests/*.test.mjs`。`npm run build` 还会构建 Vue 示例，并在 `examples/vue-demo/dist/` 生成 `THIRD_PARTY_LICENSES.md`。
 
+`npm run typecheck` 使用 TypeScript 7 原生 `tsc` 检查工作区包；由于 `vue-tsc` 仍依赖旧版 JavaScript Compiler API，Vue SFC 检查通过 `scripts/vue-typecheck.cjs` 调用 `@typescript/typescript6` 兼容编译器完成。升级或移除该兼容依赖前，先确认 `vue-tsc` 已原生支持 TypeScript 7。
+
 ## 本机演示与验收
 
 ```sh

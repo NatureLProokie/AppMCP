@@ -2,6 +2,12 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/)。
 
+## [Unreleased]
+
+### Fixed
+
+- 恢复 TypeScript 7.1.2 下的 `npm run typecheck`：工作区包继续使用 TypeScript 7 原生 `tsc`，Vue SFC 通过 `@typescript/typescript6` 兼容编译器运行 `vue-tsc`。
+
 ## [0.1.0] - 2026-12-25
 
 首次以独立开源仓库形式整理 `@appmcp/client` 与 `@appmcp/adapter`。

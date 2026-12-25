@@ -18,7 +18,7 @@
   "scripts": {
     "build:packages": "npm run build -w @appmcp/client -w @appmcp/adapter",
     "build": "npm run build:packages && npm run build -w @appmcp/vue-demo",
-    "typecheck": "tsc --noEmit && vue-tsc --noEmit -p examples/vue-demo/tsconfig.json",
+    "typecheck": "tsc --noEmit && node scripts/vue-typecheck.cjs --noEmit -p examples/vue-demo/tsconfig.json",
     "dev": "npm run build:packages && node scripts/dev.mjs",
     "demo": "npm run dev -w @appmcp/vue-demo",
     "start": "node packages/mcp-adapter/dist/cli.mjs",
@@ -31,6 +31,7 @@
     "@modelcontextprotocol/client": "2.6.0",
     "@types/node": "^24.19.5",
     "@types/ws": "^8.18.2",
+    "@typescript/typescript6": "^6.0.2",
     "tsdown": "^0.23.11",
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
