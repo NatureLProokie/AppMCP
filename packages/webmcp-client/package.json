@@ -6,6 +6,15 @@
   "license": "Apache-2.0",
   "author": "AppMCP contributors",
   "keywords": ["appmcp", "webmcp", "mcp", "browser", "websocket"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NatureLProokie/AppMCP.git",
+    "directory": "packages/webmcp-client"
+  },
+  "homepage": "https://github.com/NatureLProokie/AppMCP/tree/main/packages/webmcp-client#readme",
+  "bugs": {
+    "url": "https://github.com/NatureLProokie/AppMCP/issues"
+  },
   "publishConfig": { "access": "public" },
   "files": ["dist", "NOTICE"],
   "exports": {

@@ -6,6 +6,15 @@
   "license": "Apache-2.0",
   "author": "AppMCP contributors",
   "keywords": ["appmcp", "webmcp", "mcp", "mcp-server", "adapter"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NatureLProokie/AppMCP.git",
+    "directory": "packages/mcp-adapter"
+  },
+  "homepage": "https://github.com/NatureLProokie/AppMCP/tree/main/packages/mcp-adapter#readme",
+  "bugs": {
+    "url": "https://github.com/NatureLProokie/AppMCP/issues"
+  },
   "files": ["dist", "NOTICE"],
   "engines": { "node": "^22.18.0 || >=24.11.0" },
   "publishConfig": { "access": "public" },

@@ -8,10 +8,10 @@
 
 - 两个包在 npm 上的 `@appmcp` 作用域发布权限；
 - GitHub 仓库的 `NPM_TOKEN` secret（自动化发布 token，仅允许发布所需包）；
-- 公开的仓库 URL，用于填写包清单的 `repository`、`homepage` 和 `bugs` 字段；
+- 公开仓库 `https://github.com/NatureLProokie/AppMCP`；
 - 能运行 workflows 的主分支。
 
-当前仓库尚未配置远端地址和 npm 凭据；首次公开前需要由项目所有者确认仓库托管地址、版权归属和 npm 组织权限。
+仓库地址已配置为 `https://github.com/NatureLProokie/AppMCP`；首次发布前仍需项目所有者确认版权归属、npm 组织权限并配置 `NPM_TOKEN`。
 
 ## 版本策略
 
@@ -68,7 +68,7 @@ npm pack --dry-run --workspace @appmcp/client --workspace @appmcp/adapter
 
 ## 包元数据
 
-发布前请把实际仓库 URL 写入根清单、两个包清单的 `repository`、`homepage` 和 `bugs` 字段，并确认其与公开仓库一致。当前工作区未配置 `origin`，因此这些字段尚未填写，避免写入猜测地址。
+根清单和两个包清单均已写入 `repository`、`homepage` 和 `bugs` 字段，指向 `https://github.com/NatureLProokie/AppMCP`。若以后迁移托管地址，请同步更新这些字段和 GitHub Actions 配置。
 
 ## 首次人工发布（可选）
 

@@ -4,6 +4,14 @@
   "description": "Bridge browser WebMCP tools to any MCP client over Streamable HTTP or stdio",
   "license": "Apache-2.0",
   "author": "AppMCP contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NatureLProokie/AppMCP.git"
+  },
+  "homepage": "https://github.com/NatureLProokie/AppMCP#readme",
+  "bugs": {
+    "url": "https://github.com/NatureLProokie/AppMCP/issues"
+  },
   "type": "module",
   "workspaces": ["packages/webmcp-client", "packages/mcp-adapter", "examples/vue-demo"],
   "engines": { "node": "^22.18.0 || >=24.11.0" },
