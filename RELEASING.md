@@ -7,11 +7,11 @@
 需要：
 
 - 两个包在 npm 上的 `@appmcp` 作用域发布权限；
-- GitHub 仓库的 `NPM_TOKEN` secret（自动化发布 token，仅允许发布所需包）；
+- GitHub 仓库的 `NPM_TOKEN` secret（自动化发布 token，仅允许发布所需包），以及仓库变量 `NPM_PUBLISH_ENABLED=true`；
 - 公开仓库 `https://github.com/NatureLProokie/AppMCP`；
 - 能运行 workflows 的主分支。
 
-仓库地址已配置为 `https://github.com/NatureLProokie/AppMCP`；首次发布前仍需项目所有者确认版权归属、npm 组织权限并配置 `NPM_TOKEN`。
+仓库地址已配置为 `https://github.com/NatureLProokie/AppMCP`；首次发布前仍需项目所有者确认版权归属、npm 组织权限，并配置 `NPM_TOKEN` 与 `NPM_PUBLISH_ENABLED=true`。
 
 ## 版本策略
 
@@ -54,12 +54,13 @@ npm pack --dry-run --workspace @appmcp/client --workspace @appmcp/adapter
 1. 更新版本并补充 `CHANGELOG.md`。
 2. 运行本地发布前验证。
 3. 提交版本变更，创建并推送标签，例如 `v0.1.0`。
-4. `.github/workflows/release.yml` 会在 `v*` 标签上复验并执行：
+4. `.github/workflows/release.yml` 会在 `v*` 标签上复验。只有仓库变量 `NPM_PUBLISH_ENABLED=true` 且配置了 `NPM_TOKEN` secret 时，才会执行：
 
    ```sh
    npm publish --workspace @appmcp/client --workspace @appmcp/adapter --access public --provenance
    ```
 
+   否则完成校验后跳过发布步骤，并在 GitHub Actions 日志中给出提示。
    `NPM_TOKEN` 仅通过 GitHub Actions secret 注入，不写入仓库。
 5. 在 npm 上确认两个包的版本、README、LICENSE、依赖和 provenance 信息。
 6. 用干净目录安装已发布包，确认 `npx appmcp --help` 与最小浏览器连接可用。

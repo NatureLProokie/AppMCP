@@ -27,12 +27,28 @@ jobs:
       - run: npm run build
       - run: npm audit --audit-level=high --registry=https://registry.npmjs.org
 
+      - name: Check npm publishing configuration
+        id: npm_publish
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PUBLISH_ENABLED: ${{ vars.NPM_PUBLISH_ENABLED }}
+        run: |
+          if [ "$PUBLISH_ENABLED" = "true" ] && [ -n "$NPM_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "npm publishing is enabled for this tag."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=NPM publish skipped::Set repository variable NPM_PUBLISH_ENABLED=true and secret NPM_TOKEN to publish."
+          fi
+
       - name: Publish @appmcp/client
+        if: steps.npm_publish.outputs.enabled == 'true'
         run: npm publish --workspace @appmcp/client --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish @appmcp/adapter
+        if: steps.npm_publish.outputs.enabled == 'true'
         run: npm publish --workspace @appmcp/adapter --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
