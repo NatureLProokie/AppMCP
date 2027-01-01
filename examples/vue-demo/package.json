@@ -17,6 +17,6 @@
   "devDependencies": {
     "@types/three": "~0.188.0",
     "@vitejs/plugin-vue": "^6.1.2",
-    "vue-tsc": "^3.4.4"
+    "vue-tsc": "^3.4.5"
   }
 }
